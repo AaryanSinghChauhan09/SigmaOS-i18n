@@ -54,12 +54,11 @@ impl Locale {
             }
             if p.len() == 4 && p.chars().all(|c| c.is_ascii_alphabetic()) && script.is_none() {
                 script = Some(p.to_string());
-            } else if (p.len() == 2 && p.chars().all(|c| c.is_ascii_alphabetic()))
-                || (p.len() == 3 && p.chars().all(|c| c.is_ascii_digit()))
+            } else if ((p.len() == 2 && p.chars().all(|c| c.is_ascii_alphabetic()))
+                || (p.len() == 3 && p.chars().all(|c| c.is_ascii_digit())))
+                && region.is_none()
             {
-                if region.is_none() {
-                    region = Some(p.to_string());
-                }
+                region = Some(p.to_string());
             }
             // ignore variants/extensions
         }
@@ -74,7 +73,10 @@ impl Locale {
     pub fn direction(&self) -> Direction {
         // RTL languages (script or language based).
         if let Some(s) = &self.script {
-            if matches!(s.as_str(), "Arab" | "Hebr" | "Syrc" | "Thaa" | "Nkoo" | "Adlm" | "Rohg") {
+            if matches!(
+                s.as_str(),
+                "Arab" | "Hebr" | "Syrc" | "Thaa" | "Nkoo" | "Adlm" | "Rohg"
+            ) {
                 return Direction::Rtl;
             }
         }
@@ -116,8 +118,14 @@ impl Locale {
     /// and script/region constraints hold (missing parts in `other` are wild).
     pub fn matches(&self, other: &Locale) -> bool {
         self.language == other.language
-            && self.script.as_ref().map_or(true, |s| Some(s) == other.script.as_ref())
-            && self.region.as_ref().map_or(true, |r| Some(r) == other.region.as_ref())
+            && self
+                .script
+                .as_ref()
+                .map_or(true, |s| Some(s) == other.script.as_ref())
+            && self
+                .region
+                .as_ref()
+                .map_or(true, |r| Some(r) == other.region.as_ref())
     }
 }
 
@@ -181,7 +189,10 @@ mod tests {
         assert_eq!(Locale::parse("en").unwrap().direction(), Direction::Ltr);
         assert_eq!(Locale::parse("ar-EG").unwrap().direction(), Direction::Rtl);
         assert_eq!(Locale::parse("he").unwrap().direction(), Direction::Rtl);
-        assert_eq!(Locale::parse("en-Arab").unwrap().direction(), Direction::Rtl);
+        assert_eq!(
+            Locale::parse("en-Arab").unwrap().direction(),
+            Direction::Rtl
+        );
         assert_eq!(Locale::parse("fa").unwrap().direction(), Direction::Rtl);
     }
 

@@ -1,30 +1,67 @@
 # SigmaOS-i18n
 
-Internationalization: translations, locale data, keyboard layouts, RTL support
+Internationalization framework for SigmaOS — gettext `.po` catalog parsing,
+locale fallback chains, CLDR-lite plural rules, RTL detection, and
+`{var}` interpolation.
 
-- **Category:** System Services
-- **Engine:** i18n
-- **Tier:** 2
+- **Category:** i18n
+- **Engine:** internationalization
 - **Language:** Rust
+- **License:** GPL-3.0-or-later
 - **Provides:** `sigmaos-i18n`
 
-Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
-multi-repository component ecosystem.
+## Features
+
+- `Locale` type: `en`, `en-US`, `zh_Hant_TW` parsing, fallback chains
+  (`fr-CA` → `fr` → `en`), LTR/RTL direction detection
+- Plural rules for major language families (English-style, French 0/1,
+  Arabic 6-form, Slavic one/few/many, Hebrew two/many, no-plural CJK/SEA)
+  with correct gettext `msgstr[n]` slot mapping
+- Gettext `.po` parser: `msgctxt`, `msgid_plural`/`msgstr[n]`, string
+  escapes, obsolete `#~` entries, header skipping
+- `I18n` service: catalog directory loading, per-locale cache, fallback
+  lookup, `{name}` interpolation
+- CLI with `--json` output
 
 ## Build & Test
 
 ```sh
 cargo build
 cargo test
+cargo clippy --all-targets -- -D warnings
+cargo fmt --all -- --check
 ```
 
-## Contract
+## Usage
 
-This component declares its interface in `COMPONENT.toml`:
+```sh
+export SIGMAOS_I18N_DIR=./i18n   # dir of <locale>.po files
 
-- `provides` — capabilities other components may depend on
-- `depends_on` — component names this component requires
+sigmaos_i18n tr fr "hello" --catalog ./i18n
+sigmaos_i18n tr fr-CA "file" --plural 5 --catalog ./i18n
+sigmaos_i18n tr fr "welcome {name}" --catalog ./i18n --arg name=Alice
+sigmaos_i18n plural ru 5
+sigmaos_i18n direction ar
+sigmaos_i18n locales --catalog ./i18n
+sigmaos_i18n fallback zh-Hant-TW
+```
 
-## License
+## Library
 
-GPL-3.0-or-later — see [LICENSE](LICENSE).
+```rust
+use sigmaos_i18n_lib::{I18n, Locale};
+
+let mut i18n = I18n::new("./i18n");
+let fr = Locale::parse("fr-CA")?;
+let t = i18n.tr_plural(&fr, "file", 5)?;
+let text = I18n::interpolate(&t.text, &[("n".into(), "5".into())]);
+```
+
+## Honest limits
+
+See STATUS.md — `.po` text catalogs only (no `.mo` yet), plural rules cover
+major languages rather than full CLDR, and RTL is direction detection only
+(no bidi reordering).
+
+Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
+multi-repository component ecosystem.

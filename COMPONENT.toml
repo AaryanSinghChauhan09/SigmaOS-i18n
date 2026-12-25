@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-i18n"
 tier = 2
-stability = "scaffold"
+stability = "beta"
 language = "rust"
 license = "GPL-3.0-or-later"
 description = "Internationalization: translations, locale data, keyboard layouts, RTL support"
@@ -12,6 +12,6 @@ provides = ["sigmaos-i18n"]
 depends_on = ["SigmaOS-system"]
 
 [maturity]
-status = "Scaffold"
-test_evidence = "Compiles and passes AAA unit tests"
-next_milestone = "Hardware and runtime integration"
+status = "Beta"
+test_evidence = "16 tests green (locale parse/fallback/direction, plural rules en/fr/ar/ru/pl/he/ja, .po parse escapes/context/plurals/obsolete, catalog fallback+interpolation); CLI e2e verified"
+next_milestone = ".mo binary compile/decode, Accept-Language negotiation, CLDR plural data import, RTL bidi algorithm"
