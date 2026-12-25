@@ -4,12 +4,12 @@ tier = 2
 stability = "scaffold"
 language = "rust"
 license = "GPL-3.0-or-later"
-description = "SigmaOS SigmaOS-i18n component"
+description = "Internationalization: translations, locale data, keyboard layouts, RTL support"
 upstream = []
 
 [contract]
-provides = ["component"]
-depends_on = []
+provides = ["sigmaos-i18n"]
+depends_on = ["SigmaOS-system"]
 
 [maturity]
 status = "Scaffold"

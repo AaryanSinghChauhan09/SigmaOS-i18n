@@ -1,12 +1,12 @@
 # SigmaOS-i18n
 
-SigmaOS SigmaOS-i18n component
+Internationalization: translations, locale data, keyboard layouts, RTL support
 
 - **Category:** System Services
 - **Engine:** i18n
 - **Tier:** 2
 - **Language:** Rust
-- **Provides:** component
+- **Provides:** `sigmaos-i18n`
 
 Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
 multi-repository component ecosystem.
