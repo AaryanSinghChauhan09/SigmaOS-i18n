@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 6 source file(s), ~1250 LOC + 1 shell script(s), ~76 LOC
 - **Language:** rust · **Maturity:** Beta
 - **Tests:** no `tests/` dir · **CI workflows:** 2
-- **Last commit:** chore: onboard scaffold to fleet standard (2026-12-25)
-- **Working tree:** 13 uncommitted change(s)
+- **Last commit:** skills: add debian-parity/testing/docs trio + AGENTS skill pointers (2027-01-01)
+- **Working tree:** clean
 
 ## Connection status
 
