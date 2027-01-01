@@ -23,3 +23,16 @@ BCP-47-lite `Locale` (lang/script/region, parse, Display, fallback chain) · dir
 ## 4. Honest limits
 
 Text `.po` catalogs only — no `.mo` binary compile/decode yet. Plural rules cover major languages, not full CLDR. RTL detection is script/language-table based; no bidi reordering algorithm. Keyboard-layout data lives in SigmaOS-xkeyboard-config; this component covers message/locale infrastructure.
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Beta`
+- **Next milestone:** .mo binary compile/decode, Accept-Language negotiation, CLDR plural data import, RTL bidi algorithm
+- **Test evidence:** 16 tests green (locale parse/fallback/direction, plural rules en/fr/ar/ru/pl/he/ja, .po parse escapes/context/plurals/obsolete, catalog fallback+interpolation); CLI e2e verified
+- Declared next milestone: .mo binary compile/decode, Accept-Language negotiation, CLDR plural data import, RTL bidi algorithm
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
