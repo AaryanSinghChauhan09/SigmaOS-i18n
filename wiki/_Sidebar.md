@@ -1,6 +1,7 @@
 ## SigmaOS-i18n
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-i18n — Development Plan
 - [i18n_Wiki](i18n_Wiki.md) — SigmaOS-i18n Component Wiki
 
 ## Fleet
