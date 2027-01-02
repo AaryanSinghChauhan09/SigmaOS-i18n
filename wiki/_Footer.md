@@ -1,0 +1,1 @@
+**SigmaOS-i18n** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-i18n) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-i18n/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
