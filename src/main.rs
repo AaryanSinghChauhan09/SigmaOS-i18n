@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! `sigmaos-i18n` — i18n CLI: translate, plural-select, direction, locales.
 
 use sigmaos_i18n_lib::{plural_form, I18n, Locale};
